@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 人生管理系统</title>
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="人生打卡" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Growth OS</p>
+          <h1>AI 人生管理系统</h1>
+        </div>
+        <div class="date-panel">
+          <span id="todayLabel"></span>
+          <strong id="streakLabel">连续 0 天</strong>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel focus-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2>今日任务</h2>
+            </div>
+            <div class="day-switcher">
+              <button class="ghost-button" id="prevDayBtn" type="button">上一天</button>
+              <select id="daySelect" aria-label="选择计划天数"></select>
+              <button class="ghost-button" id="nextDayBtn" type="button">下一天</button>
+            </div>
+          </div>
+
+          <div class="plan-summary">
+            <strong id="planDayLabel">Day 1</strong>
+            <span id="planStatusLabel">执行日</span>
+          </div>
+
+          <div class="today-task-summary" id="dailyPlanList"></div>
+
+          <div class="legacy-task-panel">
+            <div class="panel-title compact-title">
+              <div>
+                <p class="eyebrow">Extra</p>
+                <h2>补充任务</h2>
+              </div>
+              <button class="ghost-button" id="resetTodayBtn" type="button">重置补充任务</button>
+            </div>
+
+          <div class="task-list" id="taskList"></div>
+
+          <form class="inline-form" id="customTaskForm">
+            <input id="customTaskInput" type="text" placeholder="添加一个今日任务" />
+            <button type="submit">添加</button>
+          </form>
+          </div>
+
+          <button class="checkin-button" id="checkinBtn" type="button">
+            <span>完成今日打卡</span>
+            <small id="checkinHint">记录今天的成长闭环</small>
+          </button>
+        </section>
+
+        <section class="panel module-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">English</p>
+              <h2>英语口语模块</h2>
+            </div>
+          </div>
+          <div class="english-practice-panel" id="englishPracticePanel"></div>
+          <form class="record-form" id="englishForm">
+            <label>
+              练习分钟
+              <input id="englishDuration" type="number" min="0" inputmode="numeric" placeholder="30" />
+            </label>
+            <label>
+              练习内容
+              <input id="englishTopic" type="text" placeholder="口语影子跟读 / 外教课 / 复述" />
+            </label>
+            <label>
+              今日表达
+              <textarea id="englishNote" rows="3" placeholder="记录一个今天掌握的句子或问题"></textarea>
+            </label>
+            <button type="submit">保存英语记录</button>
+          </form>
+        </section>
+
+        <section class="panel module-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">TikTok</p>
+              <h2>短视频执行区</h2>
+            </div>
+          </div>
+          <div class="execution-summary" id="videoExecutionSummary"></div>
+          <form class="record-form" id="videoForm">
+            <label>
+              发布平台
+              <select id="videoPlatform">
+                <option value="抖音">抖音</option>
+                <option value="TikTok">TikTok</option>
+                <option value="抖音 + TikTok">抖音 + TikTok</option>
+              </select>
+            </label>
+            <label>
+              视频标题
+              <input id="videoTitle" type="text" placeholder="今天发布的视频主题" />
+            </label>
+            <label>
+              数据记录
+              <textarea id="videoNote" rows="3" placeholder="播放量、点赞、评论、选题复盘"></textarea>
+            </label>
+            <button type="submit">保存发布记录</button>
+          </form>
+        </section>
+
+        <section class="panel module-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Fitness</p>
+              <h2>减肥执行区</h2>
+            </div>
+          </div>
+          <div class="execution-summary" id="fitnessExecutionSummary"></div>
+          <form class="record-form" id="fitnessForm">
+            <label>
+              今日体重 kg
+              <input id="weightInput" type="number" min="0" step="0.1" inputmode="decimal" placeholder="75.0" />
+            </label>
+            <label>
+              运动记录
+              <input id="workoutInput" type="text" placeholder="快走 40 分钟 / 力量训练 / 休息" />
+            </label>
+            <label>
+              饮食复盘
+              <textarea id="dietNote" rows="3" placeholder="热量控制、蛋白质、水、晚餐情况"></textarea>
+            </label>
+            <button type="submit">保存减肥记录</button>
+          </form>
+        </section>
+
+        <section class="panel review-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Review</p>
+              <h2>每日复盘</h2>
+            </div>
+          </div>
+          <form class="record-form" id="reviewForm">
+            <label>
+              今日做得好的事
+              <textarea id="winText" rows="3" placeholder="写下一个真实进展"></textarea>
+            </label>
+            <label>
+              明天要优化的事
+              <textarea id="improveText" rows="3" placeholder="写下一个具体调整"></textarea>
+            </label>
+            <button type="submit">保存复盘</button>
+          </form>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Log</p>
+              <h2>今日打卡记录</h2>
+            </div>
+          </div>
+          <div class="stats-grid compact-stats">
+            <div class="stat">
+              <span>总打卡</span>
+              <strong id="totalCheckins">0</strong>
+            </div>
+            <div class="stat">
+              <span>任务完成</span>
+              <strong id="taskRate">0%</strong>
+            </div>
+            <div class="stat">
+              <span>英语分钟</span>
+              <strong id="englishMinutes">0</strong>
+            </div>
+            <div class="stat">
+              <span>发布视频</span>
+              <strong id="videoCount">0</strong>
+            </div>
+            <div class="stat">
+              <span>当前体重</span>
+              <strong id="currentWeight">--</strong>
+            </div>
+            <div class="stat">
+              <span>体重变化</span>
+              <strong id="weightDelta">--</strong>
+            </div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./daily-plans.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
